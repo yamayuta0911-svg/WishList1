@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f5">
+  <meta name="description" content="毎日のやることを、すっきり整理するシンプルなチェックリスト。">
+  <title>Simple Checklist</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Simple Checklist ホーム">
+        <span class="brand-mark">✓</span>
+        <span>simple<span class="brand-light">list</span></span>
+      </a>
+      <span class="top-note">YOUR DAILY SPACE</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">A LITTLE MORE FOCUS</p>
+      <h1>今日やることを、<br><span>ひとつずつ。</span></h1>
+      <p class="intro-copy">頭の中の「やること」を書き出して、すっきり整理しよう。</p>
+    </section>
+
+    <section class="checklist-card" aria-labelledby="list-title">
+      <div class="card-heading">
+        <div>
+          <p class="eyebrow">MY CHECKLIST</p>
+          <h2 id="list-title">タスク一覧</h2>
+        </div>
+        <span class="date-label" id="today-label"></span>
+      </div>
+
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">新しいタスク</label>
+        <input id="task-input" name="title" type="text" maxlength="100"
+          placeholder="新しいタスクを入力..." autocomplete="off" required>
+        <label class="sr-only" for="category-select">カテゴリ</label>
+        <select id="category-select" name="category" class="category-select">
+          <option value="学校">学校</option>
+          <option value="仕事">仕事</option>
+          <option value="プライベート" selected>プライベート</option>
+          <option value="趣味">趣味</option>
+          <option value="買い物">買い物</option>
+        </select>
+        <label class="sr-only" for="priority-select">優先度</label>
+        <select id="priority-select" name="priority" class="priority-select">
+          <option value="高">高</option>
+          <option value="中" selected>中</option>
+          <option value="低">低</option>
+        </select>
+        <label class="sr-only" for="deadline-input">締切日</label>
+        <input id="deadline-input" name="deadline" type="date" class="deadline-input" aria-label="締切日（任意）">
+        <button type="submit" class="add-button"><span aria-hidden="true">＋</span> 追加</button>
+      </form>
+
+      <div class="progress-area">
+        <div class="progress-caption">
+          <span id="progress-label">進捗を読み込み中...</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="タスクの完了率"
+          aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+          <span id="progress-fill"></span>
+        </div>
+      </div>
+
+      <div class="sort-area">
+        <label for="sort-select">並び替え</label>
+        <select id="sort-select" class="sort-select" aria-label="タスクの並び替え">
+          <option value="newest" selected>新しい順</option>
+          <option value="priority">優先度順（高→中→低）</option>
+          <option value="incomplete">未完了を上に</option>
+        </select>
+      </div>
+
+      <nav id="category-filters" class="category-filters" aria-label="カテゴリで絞り込み">
+        <button type="button" class="filter-button active" data-category="すべて" aria-pressed="true">すべて</button>
+        <button type="button" class="filter-button" data-category="学校" aria-pressed="false">学校</button>
+        <button type="button" class="filter-button" data-category="仕事" aria-pressed="false">仕事</button>
+        <button type="button" class="filter-button" data-category="プライベート" aria-pressed="false">プライベート</button>
+        <button type="button" class="filter-button" data-category="趣味" aria-pressed="false">趣味</button>
+        <button type="button" class="filter-button" data-category="買い物" aria-pressed="false">買い物</button>
+      </nav>
+
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      <p id="empty-state" class="empty-state" hidden>
+        まだタスクがありません。<br>最初のタスクを追加してみましょう。
+      </p>
+      <p id="status-message" class="status-message" role="status"></p>
+    </section>
+
+    <footer class="footer">SMALL STEPS, EVERY DAY.</footer>
+  </main>
+</body>
+</html>
